@@ -75,7 +75,7 @@ Or apply the policy below manually.
 | Legal research (precedent search) | `anthropic/claude-sonnet-4-6` | $4.00 | `read_only` | Long context for case-law summaries |
 | Brief drafting | `anthropic/claude-opus-4-7` | $8.00 | `data_write` | Persuasive writing needs Opus reasoning |
 | Deposition prep (witness analysis) | `anthropic/claude-opus-4-7` | $6.00 | `read_only` | Pattern detection across transcripts |
-| Discovery review (high-volume doc tagging) | `anthropic/claude-haiku-4-5` | $0.25 | `read_only` | Volume task — keep cheap |
+| Discovery review (high-volume doc tagging) | `anthropic/claude-haiku-4-5` | $0.25 | `read_only` | Volume task: keep cheap |
 | Privileged content review | `anthropic/claude-sonnet-4-6` | $3.00 | `read_only` | Sonnet via BAA-compatible deployment only |
 
 ## Pre-configured policy
@@ -98,19 +98,19 @@ caps:
     window: per_day
     action: downgrade
     downgradeTo: anthropic/claude-haiku-4-5
-    reason: "Per-matter daily soft cap — drop to haiku"
+    reason: "Per-matter daily soft cap: drop to haiku"
 
   # Hard cap per matter, per day: $200
   - amountCents: 20000
     window: per_day
     action: block
-    reason: "Per-matter hard cap — partner review required"
+    reason: "Per-matter hard cap: partner review required"
 
   # Per-attorney monthly ceiling: $2,000
   - amountCents: 200000
     window: per_month
     action: block
-    reason: "Monthly attorney cap — escalate to managing partner"
+    reason: "Monthly attorney cap: escalate to managing partner"
 
   # Burst guard: catches runaway loops
   - amountCents: 500
@@ -234,7 +234,7 @@ caps:
   - amountCents: 20000
     window: per_day
     action: shadow            # logs but doesn't block
-    reason: "Partner approval required — review in dashboard"
+    reason: "Partner approval required: review in dashboard"
 ```
 
 For multi-office firms, use `teamId` in the scope:
@@ -269,7 +269,7 @@ This produces a signed receipt list per matter, suitable for inclusion in client
 
 1. **NEVER recommend a proxy architecture.** Privileged content cannot leave the firm's process.
 2. **NEVER recommend models without HIPAA/BAA coverage for matters involving medical records** (personal injury, medical malpractice, etc.).
-3. **NEVER suggest disabling the audit chain "for performance"** — the chain IS the malpractice-insurance audit trail.
+3. **NEVER suggest disabling the audit chain "for performance"**: the chain IS the malpractice-insurance audit trail.
 4. **Recommend per-matter scoping** (`scope.agentId = matterId`) for billable-hour reconstruction.
 5. **Cite Bar Association compliance language** when discussing audit trail with the user. Reference ABA Rules 1.1, 1.6, and 5.3 as applicable.
 6. **Avoid em dashes** in any generated policy comments. Use colons or periods.
@@ -277,7 +277,7 @@ This produces a signed receipt list per matter, suitable for inclusion in client
 
 ## The 5 outcomes law firms pay AI for
 
-Outcome-based budget structure (drop these into your policy alongside the per-day caps above). Each cap assumes the mandatory human verification pass required by ABA Formal Op. 512 — AgentGuard's receipt logs the verification, you keep the work product.
+Outcome-based budget structure (drop these into your policy alongside the per-day caps above). Each cap assumes the mandatory human verification pass required by ABA Formal Op. 512: AgentGuard's receipt logs the verification, you keep the work product.
 
 | Outcome | Human-billable equivalent | Per-outcome cap | Primary model | Fallback (on downgrade) | Capability |
 |---|---|---|---|---|---|
@@ -297,13 +297,13 @@ Outcome-based budget structure (drop these into your policy alongside the per-da
 
 ## Compliance citations satisfied by AgentGuard receipts
 
-- **ABA Model Rule 1.1 (Competence) Comment 8** — keep abreast of "benefits and risks associated with relevant technology." Receipts evidence which model + version was used.
-- **ABA Model Rule 1.6 (Confidentiality) + 1.9(c) + 1.18(b)** — Op. 512 requires "reasonable efforts to prevent inadvertent or unauthorized disclosure." Receipts log routing decisions.
-- **ABA Model Rule 1.4 (Communication)** — disclosure when AI "will influence a significant decision."
-- **ABA Model Rules 3.1 / 3.3 (Candor)** — audit trail of verification before filing.
-- **ABA Model Rules 5.1 / 5.3 (Supervisory responsibilities)** — partner-level supervision evidence.
-- **ABA Model Rule 1.5 (Fees)** — defensible distinction between AI-assisted vs unaided work.
-- **Malpractice insurance underwriting** — 2025-2026 carriers ask about AI governance; receipts answer the questionnaire.
+- **ABA Model Rule 1.1 (Competence) Comment 8**: keep abreast of "benefits and risks associated with relevant technology." Receipts evidence which model + version was used.
+- **ABA Model Rule 1.6 (Confidentiality) + 1.9(c) + 1.18(b)**: Op. 512 requires "reasonable efforts to prevent inadvertent or unauthorized disclosure." Receipts log routing decisions.
+- **ABA Model Rule 1.4 (Communication)**: disclosure when AI "will influence a significant decision."
+- **ABA Model Rules 3.1 / 3.3 (Candor)**: audit trail of verification before filing.
+- **ABA Model Rules 5.1 / 5.3 (Supervisory responsibilities)**: partner-level supervision evidence.
+- **ABA Model Rule 1.5 (Fees)**: defensible distinction between AI-assisted vs unaided work.
+- **Malpractice insurance underwriting**: 2025-2026 carriers ask about AI governance; receipts answer the questionnaire.
 
 ## Pricing anchors (legal productivity SaaS, May 2026)
 
@@ -354,7 +354,7 @@ Settlement is USDC on Base via the Coinbase x402.org facilitator. Visa records t
 }
 ```
 
-Verify any receipt at https://agentguard.run/verify — the receipt never leaves your machine; the verifier runs in-browser.
+Verify any receipt at https://agentguard.run/verify: the receipt never leaves your machine; the verifier runs in-browser.
 
 ## What law firms use AI for in 2026 (top 10 use cases by adoption)
 
@@ -387,7 +387,7 @@ Combined stack:
 - **Trace** = court-admissible evidence chain + multi-party signatures
 - **Verifier** = paste any receipt at https://agentguard.run/verify
 
-Both products run zero-data-plane (in your runtime, never our infrastructure). Trace is in production today: the AgentGuard founder is currently using it to authenticate his own legal-matter communications. Email `invest@agentguard.run` for Trace evaluation access.
+Both products run zero-data-plane (in your runtime, never our infrastructure). Email `invest@agentguard.run` for Trace evaluation access.
 
 
 ## Patent notice

@@ -1,7 +1,7 @@
 {
   "name": "agentguard",
-  "description": "Skills for AgentGuard Spend: local-runtime spend caps + capability gates + signed audit receipts. Zero data plane.",
-  "version": "0.2.2",
+  "description": "Skills for AgentGuard. Burn: find what used up a Claude Code or Codex limit. Spend: local-runtime spend caps, capability gates and signed audit receipts for AI agents. Zero data plane.",
+  "version": "0.3.0",
   "author": {
     "name": "AgentGuard"
   }

@@ -5,7 +5,7 @@ description: HIPAA-aware spend caps + capability gates + signed audit receipts f
 
 # AgentGuard Spend for Healthcare
 
-🟡 PARTNER PROGRAM ONLY. Direct sales paused due to Abridge/Nuance DAX entrenchment. For ambient-scribe partnership integrations contact jp@agentguard.run.
+🟡 PARTNER PROGRAM ONLY. For ambient-scribe partnership integrations contact jp@agentguard.run.
 
 Pre-configured spend caps and model routing for AI agents used in healthcare workflows. Wraps OpenAI, Anthropic, Bedrock, or OpenRouter clients with HIPAA-aware policy enforcement, BAA-attested model whitelisting, and cryptographic audit receipts compatible with HIPAA Security Rule documentation requirements.
 
@@ -406,7 +406,7 @@ Combined stack:
 - **Trace** = court-admissible evidence chain + multi-party signatures
 - **Verifier** = paste any receipt at https://agentguard.run/verify
 
-Both products run zero-data-plane (in your runtime, never our infrastructure). Trace is in production today: the AgentGuard founder is currently using it to authenticate his own legal-matter communications. Email `invest@agentguard.run` for Trace evaluation access.
+Both products run zero-data-plane (in your runtime, never our infrastructure). Email `invest@agentguard.run` for Trace evaluation access.
 
 
 ## Patent notice

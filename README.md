@@ -1,6 +1,6 @@
 # AgentGuard Skills
 
-A collection of [Agent Skills](https://agentskills.io/home) for [AgentGuard Spend](https://agentguard.run): local-runtime spend caps, capability-gated model routing, and Ed25519-signed audit receipts for AI agents.
+A collection of [Agent Skills](https://agentskills.io/home) for AgentGuard: [AgentGuard Burn](https://agentguard.run/burn), which shows what used up a Claude Code or Codex limit, and [AgentGuard Spend](https://agentguard.run): local-runtime spend caps, capability-gated model routing, and Ed25519-signed audit receipts for AI agents.
 
 ## Installing
 
@@ -10,7 +10,7 @@ These skills work with any agent that supports the Agent Skills standard, includ
 
 ```
 /plugin marketplace add agentguard-run/agentguard-skills
-/plugin install agentguard@agentguard
+/plugin install agentguard@agentguard-skills
 ```
 
 ### Cursor
@@ -66,9 +66,10 @@ gh extension install github/gh-skill
 gh skill install agentguard-run/agentguard-skills
 ```
 
-#### Installing a single vertical skill
+#### Installing a single skill
 
 ```bash
+gh skill install agentguard-run/agentguard-skills/agentguard-burn
 gh skill install agentguard-run/agentguard-skills/agentguard-spend-law-firm
 ```
 
@@ -85,6 +86,12 @@ The five active vertical previews are:
 Healthcare remains partner-program-only for ambient-scribe and EHR integrations.
 
 ## Skills
+
+### `agentguard-burn` (what ate my limit)
+
+Helps an agent find what used up a Claude Code or Codex usage limit. It runs `npx agentguard-burn why` on the local session transcripts, explains where the tokens went, relays the one `Next:` step the report prints, and can install the free AgentGuard plugin that holds runaway sub-agent launches. Dollar figures in the report are API list price equivalents, not a bill.
+
+[Read the skill →](skills/agentguard-burn/SKILL.md)
 
 ### `agentguard-spend` (general purpose)
 
@@ -116,7 +123,7 @@ Each vertical skill includes:
 ## How vertical skills work
 
 1. **Install** the marketplace via `/plugin marketplace add agentguard-run/agentguard-skills`
-2. **Pick the skill** matching your business via `/plugin install agentguard@agentguard`
+2. **Pick the skill** matching your business via `/plugin install agentguard@agentguard-skills`
 3. **The skill walks you through** init: cap values, model assignments, capability tiers customized for your vertical
 4. **The skill writes** a `policy.yaml` to `~/.agentguard/` that you can edit
 5. **You customize** the policy.yaml to match your actual business: change cap values, swap models, add scopes

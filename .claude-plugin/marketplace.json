@@ -1,6 +1,6 @@
 {
   "$schema": "https://code.claude.com/schemas/marketplace.json",
-  "name": "agentguard",
+  "name": "agentguard-skills",
   "owner": {
     "name": "AgentGuard",
     "url": "https://agentguard.run"
@@ -9,7 +9,7 @@
     {
       "name": "agentguard",
       "source": "./",
-      "description": "Skills for AgentGuard Spend: local-runtime spend caps, capability gates, and Ed25519-signed audit receipts for AI agents. Works with OpenAI, Anthropic, Bedrock, and OpenRouter."
+      "description": "Skills for AgentGuard. Burn: find what used up a Claude Code or Codex limit. Spend: local-runtime spend caps, capability gates and signed audit receipts for AI agents."
     }
   ]
 }

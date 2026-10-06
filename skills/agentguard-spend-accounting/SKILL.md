@@ -102,13 +102,13 @@ caps:
   - amountCents: 20000
     window: per_day
     action: block
-    reason: "Per-engagement hard cap — manager review"
+    reason: "Per-engagement hard cap: manager review"
 
   # Monthly firm cap: $5,000
   - amountCents: 500000
     window: per_month
     action: block
-    reason: "Monthly firm cap — partner escalation"
+    reason: "Monthly firm cap: partner escalation"
 
   # Burst guard
   - amountCents: 200
@@ -152,9 +152,9 @@ Swap policies at month-end with a wrapper script:
 
 ```bash
 #!/bin/bash
-# month-end-mode.sh — run at start of close period
+# month-end-mode.sh: run at start of close period
 cp ~/.agentguard/accounting-monthend-policy.yaml ~/.agentguard/policy.yaml
-echo "Month-end mode active — caps lifted 5x"
+echo "Month-end mode active: caps lifted 5x"
 ```
 
 ## Quick start (OpenRouter)
@@ -231,10 +231,10 @@ With AgentGuard (task-routed):
 
 For engagements involving SOX-regulated clients, the AI-assisted journal-entry trail must be auditable per PCAOB AS 1215 (Audit Documentation). AgentGuard's role:
 
-- **Every AI-generated entry has a signed receipt** — admissible as documentation of automated controls
-- **Per-engagement scoping** — `scope.agentId = engagementId` enables full reconstruction during external audit
-- **Capability gating** — `data_write` claim required for any policy that touches the ledger, blocking unauthorized callers
-- **7-year retention** — store decision logs in Postgres with WORM retention to meet IRS / PCAOB requirements
+- **Every AI-generated entry has a signed receipt**: admissible as documentation of automated controls
+- **Per-engagement scoping**: `scope.agentId = engagementId` enables full reconstruction during external audit
+- **Capability gating**: `data_write` claim required for any policy that touches the ledger, blocking unauthorized callers
+- **7-year retention**: store decision logs in Postgres with WORM retention to meet IRS / PCAOB requirements
 
 Export-on-demand for auditor review:
 
@@ -292,7 +292,7 @@ scope:
 ## Tax-season cap flexing
 
 ```yaml
-# tax-season-policy.yaml — apply Feb 1 through April 15
+# tax-season-policy.yaml: apply Feb 1 through April 15
 caps:
   - amountCents: 10000    # $100/day per engagement (3x normal)
     window: per_day
@@ -348,14 +348,14 @@ Billable anchors per Karbon's 2026 report (60 minutes/employee/day saved) and In
 
 ## Compliance citations satisfied by AgentGuard receipts
 
-- **PCAOB AS 1215 (Audit Documentation)** — SOX §103 mandates 7-year retention of audit work papers "in sufficient detail to support the conclusions reached." Source: pcaobus.org/oversight/standards/auditing-standards/details/AS1215. The 14-day documentation-completion-date rule (accelerated from 45 days per PCAOB Release 2024-004) makes contemporaneous AI receipts critical.
-- **SOX §802 / 18 U.S.C. §1519** — destruction/falsification of records carries felony liability.
-- **SEC Rule 2-06 of Regulation S-X (17 CFR §210.2-06)** — 7-year retention of memoranda, correspondence, communications.
-- **IRC §6107(b)** — tax preparers must retain a copy of the return or list of TINs (3-year minimum, 7-year best practice per AICPA: thetaxadviser.com/issues/2023/feb/documentation-and-recordkeeping-for-tax-practitioners/).
-- **IRS Period of Limitations** — 3 years standard, 6 years if >25% income understated, indefinite if fraudulent (irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records).
-- **Circular 230 §10.36 / §10.37** — competence and oversight obligations on preparers, including any AI used.
-- **AICPA SSTS No. 7** — tax advice should be contemporaneously documented.
-- **GLBA Safeguards Rule (16 CFR Part 314)** — applies to CPAs as financial institutions.
+- **PCAOB AS 1215 (Audit Documentation)**: SOX §103 mandates 7-year retention of audit work papers "in sufficient detail to support the conclusions reached." Source: pcaobus.org/oversight/standards/auditing-standards/details/AS1215. The 14-day documentation-completion-date rule (accelerated from 45 days per PCAOB Release 2024-004) makes contemporaneous AI receipts critical.
+- **SOX §802 / 18 U.S.C. §1519**: destruction/falsification of records carries felony liability.
+- **SEC Rule 2-06 of Regulation S-X (17 CFR §210.2-06)**: 7-year retention of memoranda, correspondence, communications.
+- **IRC §6107(b)**: tax preparers must retain a copy of the return or list of TINs (3-year minimum, 7-year best practice per AICPA: thetaxadviser.com/issues/2023/feb/documentation-and-recordkeeping-for-tax-practitioners/).
+- **IRS Period of Limitations**: 3 years standard, 6 years if >25% income understated, indefinite if fraudulent (irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records).
+- **Circular 230 §10.36 / §10.37**: competence and oversight obligations on preparers, including any AI used.
+- **AICPA SSTS No. 7**: tax advice should be contemporaneously documented.
+- **GLBA Safeguards Rule (16 CFR Part 314)**: applies to CPAs as financial institutions.
 
 ## Pricing anchors (accounting productivity SaaS, May 2026)
 
@@ -436,7 +436,7 @@ Combined stack:
 - **Trace** = court-admissible evidence chain + multi-party signatures
 - **Verifier** = paste any receipt at https://agentguard.run/verify
 
-Both products run zero-data-plane (in your runtime, never our infrastructure). Trace is in production today: the AgentGuard founder is currently using it to authenticate his own legal-matter communications. Email `invest@agentguard.run` for Trace evaluation access.
+Both products run zero-data-plane (in your runtime, never our infrastructure). Email `invest@agentguard.run` for Trace evaluation access.
 
 
 ## Patent notice

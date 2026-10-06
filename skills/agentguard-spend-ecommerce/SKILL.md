@@ -69,7 +69,7 @@ agentguard task ecommerce
 
 | Task | Recommended model | Per-call cap | Capability | Notes |
 |------|-------------------|-------------|------------|-------|
-| Customer support triage | `anthropic/claude-haiku-4-5` | $0.10 | `read_only` | Bulk task — keep cheap |
+| Customer support triage | `anthropic/claude-haiku-4-5` | $0.10 | `read_only` | Bulk task: keep cheap |
 | Order status response | `openai/gpt-5-mini` | $0.05 | `read_only` | Templated, mini suffices |
 | Returns / RMA processing | `anthropic/claude-haiku-4-5` | $0.25 | `data_write` | Updates DB |
 | Refund authorization (under $50) | `anthropic/claude-haiku-4-5` | $0.25 | `payment_initiate` | Capability gated |
@@ -98,19 +98,19 @@ caps:
     window: per_day
     action: downgrade
     downgradeTo: openai/gpt-5-mini
-    reason: "Daily support team cap — drop to mini"
+    reason: "Daily support team cap: drop to mini"
 
   # Hard daily ceiling: $500
   - amountCents: 50000
     window: per_day
     action: block
-    reason: "Daily hard cap — supervisor review"
+    reason: "Daily hard cap: supervisor review"
 
   # Monthly company cap: $5,000
   - amountCents: 500000
     window: per_month
     action: block
-    reason: "Monthly company cap — CFO escalation"
+    reason: "Monthly company cap: CFO escalation"
 
   # Per-minute burst guard (catches runaway loops)
   - amountCents: 200
@@ -296,7 +296,7 @@ Payment-touching workflows need PCI-DSS Level 1-4 compliance. AgentGuard's role:
 
 - **Capability gating** ensures only authorized callers can request payment actions
 - **Audit trail** documents every AI-recommended payment action with timestamp and signer
-- **No card data in policy/scope** — the SDK never sees card numbers (they stay in your tokenization layer)
+- **No card data in policy/scope**: the SDK never sees card numbers (they stay in your tokenization layer)
 
 For PCI auditors, the signed decision log satisfies §10 (logging requirements) for AI-mediated payment actions.
 
@@ -342,12 +342,12 @@ For PCI auditors, the signed decision log satisfies §10 (logging requirements) 
 
 ## Compliance citations satisfied by AgentGuard receipts
 
-- **PCI-DSS 4.0 §10 (Logging and Monitoring Access)** — receipts cover the AI-side access events to the cardholder data environment.
-- **Visa Compelling Evidence 3.0** (eff Apr 15 2023; further updates Oct 2025 CEDP per Tidal Commerce) — two prior undisputed transactions 120-365 days old with matching IP/device/email/shipping (checkout.com/blog/visa-compelling-evidence-3-0). Receipts are the cleanest format for these elements.
-- **Mastercard First-Party Trust** — parallel program; receipts portable across networks.
-- **CAN-SPAM Act 15 U.S.C. §7704** — receipt-per-send is the audit trail.
-- **California CCPA / CPRA §1798.100** — AI-decisioning disclosure obligations.
-- **FTC Act §5** — receipts evidence brand-side review of AI-generated claims.
+- **PCI-DSS 4.0 §10 (Logging and Monitoring Access)**: receipts cover the AI-side access events to the cardholder data environment.
+- **Visa Compelling Evidence 3.0** (eff Apr 15 2023; further updates Oct 2025 CEDP per Tidal Commerce): two prior undisputed transactions 120-365 days old with matching IP/device/email/shipping (checkout.com/blog/visa-compelling-evidence-3-0). Receipts are the cleanest format for these elements.
+- **Mastercard First-Party Trust**: parallel program; receipts portable across networks.
+- **CAN-SPAM Act 15 U.S.C. §7704**: receipt-per-send is the audit trail.
+- **California CCPA / CPRA §1798.100**: AI-decisioning disclosure obligations.
+- **FTC Act §5**: receipts evidence brand-side review of AI-generated claims.
 - **EU AI Act Art. 50 (Transparency)** for stores selling into the EU.
 
 ## Pricing anchors (e-commerce productivity SaaS, May 2026)
@@ -433,7 +433,7 @@ Combined stack:
 - **Trace** = court-admissible evidence chain + multi-party signatures
 - **Verifier** = paste any receipt at https://agentguard.run/verify
 
-Both products run zero-data-plane (in your runtime, never our infrastructure). Trace is in production today: the AgentGuard founder is currently using it to authenticate his own legal-matter communications. Email `invest@agentguard.run` for Trace evaluation access.
+Both products run zero-data-plane (in your runtime, never our infrastructure). Email `invest@agentguard.run` for Trace evaluation access.
 
 
 ## Patent notice
