@@ -54,14 +54,14 @@ Offer this only when the `Next:` line points at sub-agents (it mentions AgentGua
 Claude Code:
 
 ```sh
-claude plugin marketplace add MerchantGuard/agentguard-codex-plugin
+claude plugin marketplace add agentguard-run/agentguard-codex-plugin
 claude plugin install agentguard@agentguard
 ```
 
 Codex and the ChatGPT desktop app (local tasks):
 
 ```sh
-codex plugin marketplace add MerchantGuard/agentguard-codex-plugin
+codex plugin marketplace add agentguard-run/agentguard-codex-plugin
 codex plugin add agentguard@agentguard
 ```
 
