@@ -161,14 +161,11 @@ echo "Month-end mode active: caps lifted 5x"
 
 ```ts
 import OpenAI from 'openai';
-import { withSpendGuard, setCostOverride, type SpendPolicy } from '@agentguard-run/spend';
+import { withSpendGuard, type SpendPolicy } from '@agentguard-run/spend';
 import { randomBytes } from 'node:crypto';
 import * as ed from '@noble/ed25519';
 
-setCostOverride('openai/gpt-5-mini',           { inputCentsPerKtok: 0.05, outputCentsPerKtok: 0.2  });
-setCostOverride('anthropic/claude-haiku-4-5',  { inputCentsPerKtok: 0.1,  outputCentsPerKtok: 0.5  });
-setCostOverride('anthropic/claude-sonnet-4-6', { inputCentsPerKtok: 0.3,  outputCentsPerKtok: 1.5  });
-setCostOverride('anthropic/claude-opus-4-7',   { inputCentsPerKtok: 2.0,  outputCentsPerKtok: 10.0 });
+// The package prices these models itself; `agentguard models --sync-pricing` refreshes the table.
 
 const policy: SpendPolicy = {
   id: 'accounting-default-v1',

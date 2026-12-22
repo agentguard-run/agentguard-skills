@@ -146,7 +146,7 @@ caps:
   - amountCents: 1500     # $15/day instead of $30
     window: per_day
     action: downgrade
-    downgradeTo: anthropic/claude-haiku-4-5
+    downgradeTo: anthropic/claude-haiku-5.5
 
 # Add per-staff caps on top of the per-transaction ones
   - amountCents: 200000   # $2,000/month per staff member

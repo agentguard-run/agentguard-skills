@@ -66,17 +66,12 @@ OpenRouter is OpenAI-compatible. Wrap your existing OpenAI client pointed at Ope
 import OpenAI from 'openai';
 import {
   withSpendGuard,
-  setCostOverride,
   type SpendPolicy,
 } from '@agentguard-run/spend';
 import { randomBytes } from 'node:crypto';
 import * as ed from '@noble/ed25519';
 
-// Register OpenRouter pricing. In v0.3.0, `agentguard models --sync-pricing`
-// pulls this from openrouter.ai/api/v1/models automatically.
-setCostOverride('anthropic/claude-opus-4-7',   { inputCentsPerKtok: 2.0,  outputCentsPerKtok: 10.0 });
-setCostOverride('anthropic/claude-haiku-4-5',  { inputCentsPerKtok: 0.1,  outputCentsPerKtok: 0.5  });
-setCostOverride('openai/gpt-5',                { inputCentsPerKtok: 0.5,  outputCentsPerKtok: 1.5  });
+// The package prices these models itself; `agentguard models --sync-pricing` refreshes the table.
 
 const policy: SpendPolicy = {
   id: 'code-review-v1',
@@ -85,7 +80,7 @@ const policy: SpendPolicy = {
   caps: [
     // Soft daily cap: at $50/day, downgrade to haiku
     { amountCents: 5000,  window: 'per_day',    action: 'downgrade',
-      downgradeTo: 'anthropic/claude-haiku-4-5',
+      downgradeTo: 'anthropic/claude-haiku-5.5',
       reason: 'over $50/day, drop to haiku' },
     // Hard daily ceiling: at $200/day, block
     { amountCents: 20000, window: 'per_day',    action: 'block',
@@ -114,7 +109,7 @@ const guarded = withSpendGuard(client, {
 });
 
 const completion = await guarded.chat.completions.create({
-  model: 'anthropic/claude-opus-4-7',
+  model: 'anthropic/claude-opus-5.6',
   messages: [{ role: 'user', content: 'Review this PR for security issues.' }],
 });
 ```
