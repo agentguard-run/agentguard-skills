@@ -150,14 +150,11 @@ caps:
 
 ```ts
 import OpenAI from 'openai';
-import { withSpendGuard, setCostOverride, type SpendPolicy } from '@agentguard-run/spend';
+import { withSpendGuard, type SpendPolicy } from '@agentguard-run/spend';
 import { randomBytes } from 'node:crypto';
 import * as ed from '@noble/ed25519';
 
-setCostOverride('anthropic/claude-haiku-4-5',  { inputCentsPerKtok: 0.1,  outputCentsPerKtok: 0.5  });
-setCostOverride('anthropic/claude-sonnet-4-6', { inputCentsPerKtok: 0.3,  outputCentsPerKtok: 1.5  });
-setCostOverride('anthropic/claude-opus-4-7',   { inputCentsPerKtok: 2.0,  outputCentsPerKtok: 10.0 });
-setCostOverride('openai/gpt-5-mini',           { inputCentsPerKtok: 0.05, outputCentsPerKtok: 0.2  });
+// The package prices these models itself; `agentguard models --sync-pricing` refreshes the table.
 
 const policy: SpendPolicy = {
   id: 'ecommerce-default-v1',
@@ -220,8 +217,6 @@ With AgentGuard (task-routed):
 For Black Friday / Cyber Monday, override caps temporarily:
 
 ```ts
-import { setCostOverride } from '@agentguard-run/spend';
-
 // Lift daily cap from $500 to $5,000 for BFCM
 const peakPolicy = { ...policy, caps: [
   { ...policy.caps[0], amountCents: 200000 },  // $2K downgrade trigger
